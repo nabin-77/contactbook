@@ -24,17 +24,35 @@ def add_contact():
     contacts[name] = {"phone": phone, "email": email} 
     save_contacts()
     print("Contact added.")
+def view_contacts():
+    if not contacts:
+        print("sorry, no contacts found.")
+    else:
+        for name,info in contacts.items():
+            print(f"Name: {name}, Phone: {info['phone']}, Email: {info['email']}")
+def search_contact():
+    name = input (" enter the contact you want to search for:")
+    for name,info in contacts.items():
+        if name.lower() == name.lower():
+            print(f"Name: {name}, Phone: {info['phone']}, Email: {info['email']}")
+            return
 def main():
     load_contacts()
     while True:
         print('\n"WElcome to the Contact Manager"')
         print("1. Add Contact")
-        print("2. Exit")
+        print("2. View Contacts")
+        print("3. Search Contact")
+        print("4. Exit")
         choice=input(" choose an option:")
         if choice == "1":
             add_contact()
         elif choice == "2":
-            exit()
+            view_contacts()
+        elif choice == "3":
+            search_contact()
+        elif choice == "4":
+            break
         else:
             print("Invalid choice. Please try again.")
 if __name__ == "__main__":
