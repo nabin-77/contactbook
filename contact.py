@@ -75,6 +75,15 @@ def delete_contact():
     else:
 
         print("Contact not found.")
+def favorite_contact():
+    name= input("Enter the contact name to mark as favorite: ").strip()
+    if name not in contacts:
+        print("Contact not found.")
+        return
+    if name in contacts:
+        contacts[name]["favourite"] = True
+        save_contacts()
+        print("Contact marked as favorite.")
 def main():
     load_contacts()
 
@@ -89,8 +98,8 @@ def main():
         print("3. Search Contact")
 
         print("4. Delete Contact")
-
-        print("5. Exit")
+        print("5. Mark Contact as Favorite")
+        print("6. Exit")
 
         choice=input(" choose an option:")
 
@@ -109,6 +118,10 @@ def main():
             delete_contact()
 
         elif choice == "5":
+            favorite_contact()
+        elif choice == "6":
+            print("Exiting the Contact Manager. Goodbye!")
+
             break
         else:
             print("Invalid choice. Please try again.")
